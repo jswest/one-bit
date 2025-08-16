@@ -46,16 +46,10 @@ A Python application that displays New York Times stories on a 400x300 Raspberry
 
 ### Production Setup
 
-**Hourly ingestion with PM2:**
-```bash
-pm2 start scripts/ingest.py --interpreter python3 --cron "0 * * * *" --name nyt-ingester
-pm2 save
-```
-
 **Complete pipeline with PM2:**
 ```bash
 # Automated updates every 30 minutes with logging
-pm2 start update_display.sh --interpreter bash --cron "*/30 * * * *" --name one-bit-display
+pm2 start run.sh --interpreter bash --cron "*/30 * * * *" --name one-bit-display --no-autorestart
 pm2 save
 ```
 
