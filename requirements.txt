@@ -6,7 +6,7 @@ certifi==2025.8.3
 charset-normalizer==3.4.3
 frozenlist==1.7.0
 idna==3.10
-inky==2.2.1; platform_system == "Linux"
+inky==1.3.1; platform_system == "Linux"
 loguru==0.7.3
 multidict==6.6.4
 pillow==11.3.0
