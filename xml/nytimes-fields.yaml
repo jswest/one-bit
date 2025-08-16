@@ -1,0 +1,227 @@
+rss_fields:
+  # Root RSS element
+  rss:
+    name: "rss"
+    type: "element"
+    attributes:
+      - "xmlns:dc"
+      - "xmlns:media" 
+      - "xmlns:atom"
+      - "xmlns:nyt"
+      - "version"
+    description: "Root RSS element with namespace declarations"
+    
+  # Channel level fields
+  channel:
+    name: "channel"
+    type: "element"
+    description: "Container for RSS feed metadata and items"
+    
+  channel_title:
+    name: "title"
+    type: "text"
+    parent: "channel"
+    description: "Feed title"
+    example: "NYT > Top Stories"
+    
+  channel_link:
+    name: "link"
+    type: "url"
+    parent: "channel"
+    description: "Feed website URL"
+    example: "https://www.nytimes.com"
+    
+  atom_link:
+    name: "atom:link"
+    type: "element"
+    parent: "channel"
+    attributes:
+      - "href"
+      - "rel"
+      - "type"
+    description: "Atom link element for feed self-reference"
+    
+  channel_description:
+    name: "description"
+    type: "text"
+    parent: "channel"
+    description: "Feed description (may be empty)"
+    
+  language:
+    name: "language"
+    type: "text"
+    parent: "channel"
+    description: "Feed language code"
+    example: "en-us"
+    
+  copyright:
+    name: "copyright"
+    type: "text"
+    parent: "channel"
+    description: "Copyright notice"
+    example: "Copyright 2025 The New York Times Company"
+    
+  last_build_date:
+    name: "lastBuildDate"
+    type: "datetime"
+    parent: "channel"
+    description: "Feed last updated timestamp"
+    format: "RFC 2822"
+    
+  pub_date:
+    name: "pubDate"
+    type: "datetime"
+    parent: "channel"
+    description: "Feed publication date"
+    format: "RFC 2822"
+    
+  # Channel image
+  image:
+    name: "image"
+    type: "element"
+    parent: "channel"
+    description: "Feed image information"
+    
+  image_title:
+    name: "title"
+    type: "text"
+    parent: "image"
+    description: "Image title"
+    
+  image_url:
+    name: "url"
+    type: "url"
+    parent: "image"
+    description: "Image URL"
+    
+  image_link:
+    name: "link"
+    type: "url"
+    parent: "image"
+    description: "Image link URL"
+    
+  # Item level fields
+  item:
+    name: "item"
+    type: "element"
+    parent: "channel"
+    description: "Individual news article container"
+    repeatable: true
+    
+  item_title:
+    name: "title"
+    type: "text"
+    parent: "item"
+    description: "Article headline"
+    required: true
+    
+  item_link:
+    name: "link"
+    type: "url"
+    parent: "item"
+    description: "Article URL"
+    required: true
+    
+  guid:
+    name: "guid"
+    type: "text"
+    parent: "item"
+    attributes:
+      - "isPermaLink"
+    description: "Unique identifier for the article"
+    
+  item_atom_link:
+    name: "atom:link"
+    type: "element"
+    parent: "item"
+    attributes:
+      - "href"
+      - "rel"
+    description: "Atom link for standout articles"
+    
+  item_description:
+    name: "description"
+    type: "text"
+    parent: "item"
+    description: "Article summary/excerpt"
+    
+  dc_creator:
+    name: "dc:creator"
+    type: "text"
+    parent: "item"
+    description: "Article author(s)"
+    namespace: "Dublin Core"
+    
+  item_pub_date:
+    name: "pubDate"
+    type: "datetime"
+    parent: "item"
+    description: "Article publication date"
+    format: "RFC 2822"
+    
+  category:
+    name: "category"
+    type: "text"
+    parent: "item"
+    attributes:
+      - "domain"
+    description: "Article category/tag"
+    repeatable: true
+    category_types:
+      - "des" # Description categories
+      - "nyt_per" # NYT person tags
+      - "nyt_geo" # NYT geographic tags
+      - "nyt_org" # NYT organization tags
+      - "nyt_ttl" # NYT title tags
+      
+  # Media content fields
+  media_content:
+    name: "media:content"
+    type: "element"
+    parent: "item"
+    attributes:
+      - "height"
+      - "medium"
+      - "url" 
+      - "width"
+    description: "Media content (image) information"
+    namespace: "Media RSS"
+    
+  media_credit:
+    name: "media:credit"
+    type: "text"
+    parent: "item"
+    description: "Media credit/photographer attribution"
+    namespace: "Media RSS"
+    
+  media_description:
+    name: "media:description"
+    type: "text"
+    parent: "item"
+    description: "Media caption/description"
+    namespace: "Media RSS"
+
+# Field statistics from sample
+field_statistics:
+  total_items: 35
+  categories_per_item_range: "3-12"
+  most_common_category_domains:
+    - "http://www.nytimes.com/namespaces/keywords/des"
+    - "http://www.nytimes.com/namespaces/keywords/nyt_per"
+    - "http://www.nytimes.com/namespaces/keywords/nyt_geo"
+    - "http://www.nytimes.com/namespaces/keywords/nyt_org"
+    - "http://www.nytimes.com/namespaces/keywords/nyt_ttl"
+  
+  media_content_dimensions:
+    - "1800x1800"
+    - "1800x1801" 
+    - "1681x1681"
+    - "1280x1280"
+    - "1799x1800"
+    - "1802x1800"
+  
+  namespaces_used:
+    - "dc" # Dublin Core
+    - "media" # Media RSS
+    - "atom" # Atom Syndication Format
+    - "nyt" # New York Times custom namespace
